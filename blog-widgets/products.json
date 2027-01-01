@@ -1,0 +1,22 @@
+[
+  {
+    "id": "dexcom-overpatch",
+    "active": true,
+    "category": "CGM Accessories",
+    "title": "Waterproof CGM Adhesive Overpatches (20-Pack)",
+    "description": "Breathable, latex-free transparent patches designed to keep sensors secure during workouts and showers.",
+    "log_note": "Helpful for preventing sensor peel-off on humid days or during stair-climbing sessions.",
+    "image_url": "https://github.io",
+    "affiliate_url": "https://amazon.com"
+  },
+  {
+    "id": "glucose-tabs",
+    "active": true,
+    "category": "Hypoglycemia Care",
+    "title": "Fast-Acting Glucose Tablets (50 Count, Orange)",
+    "description": "Measured 4g fast-acting carbohydrates per tablet for predictable low blood sugar recovery.",
+    "log_note": "Easy to carry in a work bag to prevent sudden drops like a 56 mg/dL morning dip.",
+    "image_url": "https://github.io",
+    "affiliate_url": "https://amazon.com"
+  }
+]
