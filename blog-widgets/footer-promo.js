@@ -168,23 +168,15 @@
 
   // 商品カード生成
   function renderProduct(p) {
-
     container.innerHTML = `
       <div class="ggl-card">
 
         <div class="ggl-card-img-wrap">
-
-          <img
-            id="ggl-product-image"
-            src="${esc(p.image)}"
-            alt="${esc(p.image_alt || p.title)}"
-            loading="lazy"
-          />
+          <div id="ggl-image-container"></div>
 
           <div class="ggl-ai-badge">
             Illustrative AI-generated mockup image
           </div>
-
         </div>
 
         <div class="ggl-card-body">
@@ -236,25 +228,45 @@
       </div>
     `;
 
-    // 画像読み込みエラー
-    const img = document.getElementById('ggl-product-image');
+    // 画像要素を作成
+    const imageContainer =
+      document.getElementById('ggl-image-container');
 
-    if (img) {
-      img.onerror = function () {
-        this.style.display = 'none';
-
-        const fallback = document.createElement('div');
-        fallback.className = 'ggl-image-error';
-        fallback.textContent = 'Product illustration unavailable';
-
-        this.parentNode.insertBefore(fallback, this.nextSibling);
-
-        console.warn('[GGL Promo] Image load failed:', p.image);
-      };
+    if (!imageContainer) {
+      console.error('[GGL Promo] Image container not found');
+      return;
     }
 
+    const img = document.createElement('img');
+
+    img.alt = p.image_alt || p.title;
+    img.loading = 'eager';
+
+    // 画像読み込み成功
+    img.onload = function () {
+      console.log('[GGL Promo] Image loaded:', p.image);
+    };
+
+    // 画像読み込みエラー
+    img.onerror = function () {
+      imageContainer.innerHTML = '';
+
+      const fallback = document.createElement('div');
+      fallback.className = 'ggl-image-error';
+      fallback.textContent = 'Product illustration unavailable';
+
+      imageContainer.appendChild(fallback);
+
+      console.error('[GGL Promo] Image load failed:', p.image);
+    };
+
+    // イベント登録後に画像URLを設定
+    img.src = p.image;
+
+    imageContainer.appendChild(img);
+
     console.log('[GGL Promo] Displayed:', p.id);
-    console.log('[GGL Promo] Image:', p.image);
+    console.log('[GGL Promo] Image URL:', p.image);
   }
 
   // JSON取得
@@ -263,7 +275,6 @@
   fetch(`${JSON_URL}?v=${cacheBuster}`, {
     cache: 'no-store'
   })
-
     .then((res) => {
       if (!res.ok) {
         throw new Error('HTTP ' + res.status);
