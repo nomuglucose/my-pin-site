@@ -1,8 +1,8 @@
 (function () {
   const CONTAINER_ID = 'ggl-random-promo-slot';
   const CATALOG_PATH = '/p/recommended-glucose-monitoring-products.html';
-  const JSON_URL = 'https://github.io';
-  
+  const JSON_URL = 'https://' + 'nomuglucose.github.io/my-pin-site/blog-widgets/products.json';
+
   // 1. カタログ固定ページでは中段カードを非表示（処理終了）
   if (window.location.pathname.indexOf(CATALOG_PATH) !== -1) return;
 
